@@ -1,0 +1,31 @@
+version: '3.8'
+
+services:
+  web:
+    build: .
+    volumes:
+      - .:/app
+    ports:
+      - "8000:8000"
+    environment:
+      - DB_NAME=accountingplus
+      - DB_USER=accountingplus
+      - DB_PASSWORD=accountingplus
+      - DB_HOST=db
+      - DB_PORT=5432
+      - DJANGO_SECRET_KEY=your-secret-key # Change this in production
+      - DEBUG=1 # Set to 0 in production
+    depends_on:
+      - db
+
+  db:
+    image: postgres:13
+    volumes:
+      - postgres_data:/var/lib/postgresql/data/
+    environment:
+      - POSTGRES_DB=accountingplus
+      - POSTGRES_USER=accountingplus
+      - POSTGRES_PASSWORD=accountingplus
+
+volumes:
+  postgres_data:
